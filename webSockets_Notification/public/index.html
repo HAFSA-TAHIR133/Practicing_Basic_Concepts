@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Notification Demo</title>
+</head>
+
+<body>
+
+<h2>Real-Time Notifications</h2>
+
+<ul id="list"></ul>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+<script>
+
+const socket = io("http://localhost:3000");
+
+socket.on("newNotification",(data)=>{
+
+    const li=document.createElement("li");
+
+    li.innerText=data.title+" : "+data.message;
+
+    document.getElementById("list").appendChild(li);
+
+});
+
+</script>
+
+</body>
+
+</html>
